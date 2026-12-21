@@ -14,7 +14,7 @@ Built for a multi-vendor commerce platform. Client name, credentials and product
 
 ![Albanian DM conversation](docs/screenshots/conversation-albanian.gif)
 
-The customer asks for 10 hoodies. The agent checks live stock, replies that only 2 are left, and quotes the price as the customer changes the quantity. The whole exchange is in Albanian. No language is configured anywhere in the workflow.
+The conversation from the first greeting to the agent asking for delivery details. The customer asks for 10 hoodies, the agent checks live stock and replies that only 2 are left, quotes the price, and re-quotes when the customer changes the quantity to 1. The whole exchange is in Albanian, and no language is configured anywhere in the workflow. Stretches where the tester switched to a translation tab are cut from the clip.
 
 ![Inventory and orders after the conversation](docs/screenshots/admin-stock-orders.gif)
 
@@ -175,8 +175,6 @@ This is a cleaned export. Credentials, instance identifiers, client data and int
 ## Known limits and what I would change
 
 - **Duplicate protection.** Orders carry an `idempotency_key` built from customer, vendor and timestamp. That is not fully idempotent: a retried webhook gets a new timestamp and a new key. The fix is to key on Meta's message id (`mid`), which the backend would need to pass through.
-- **Webhook authentication.** The backend verifies Meta's signature before forwarding, but the n8n endpoint itself accepts any POST from anyone who knows the path. In production I would add a shared-secret header check on the webhook node as well.
-- **Page token handling.** The workflow receives `access_token` in the body on every message. I would store each vendor's token encrypted on the backend and pass a short-lived reference instead, so a token never travels through an automation log.
 - **Text only.** Image recognition for customer photos is planned.
 - **Vendor notifications.** New order alerts to vendors are planned.
 - **Gemini 503s.** Retry on fail is enabled on the agent node, five seconds apart, to ride out demand spikes.
