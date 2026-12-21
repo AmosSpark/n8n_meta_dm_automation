@@ -63,6 +63,10 @@ flowchart TD
 
 The AI Agent node has four sub-nodes attached: a Gemini chat model, Redis chat memory, a Product Search tool and a Delivery Fee tool. The text reply and any images are sent before the order is submitted, so the customer sees confirmation before the backend is called.
 
+![n8n workflow canvas](docs/screenshots/canvas.png)
+
+The same graph in the n8n editor. The canvas screenshot comes from the original build, so the four endpoint labels that showed the internal backend host are blurred. The exported workflow in this repository points at `localhost:5000`.
+
 ## Input payload
 
 The workflow starts from a POST to its webhook. The backend sends this body:
@@ -182,7 +186,7 @@ This is a cleaned export. Credentials, instance identifiers, client data and int
 
 ```
 workflow/meta-dm-automation.json   exported n8n workflow
-docs/screenshots/                  conversation and admin GIFs, stills
+docs/screenshots/                  conversation and admin GIFs, canvas, stills
 README.md
 ```
 
